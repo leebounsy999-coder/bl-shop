@@ -6,7 +6,12 @@ self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
  const nav=r.mode==='navigate',key=nav?new URL('./',self.registration.scope).href:r;
  e.respondWith((async()=>{const c=await caches.open(C),old=await c.match(key);
-  const net=fetch(r).then(x=>{if(x.ok&&!x.redirected)c.put(key,x.clone());return x});net.catch(()=>{});
+  let served=false;const tag=x=>x&&(x.headers.get('etag')||x.headers.get('last-modified')||'');
+  const net=fetch(r).then(async x=>{if(x.ok&&!x.redirected){await c.put(key,x.clone()).catch(()=>{});
+    if(served&&nav&&tag(old)&&tag(x)&&tag(old)!==tag(x)){const w=await self.clients.get(e.resultingClientId);if(w)w.postMessage({nv:1})}}return x});
+  e.waitUntil(net.catch(()=>{}));
   if(!old)return net;
-  return Promise.race([net.catch(()=>old),new Promise(s=>setTimeout(()=>s(old),6000))])})());
+  const keep=()=>{served=true;return old.clone()};
+  // เน็ตตอบช้ากว่า 1.2 วินาที หรือเว็บตอบผิดพลาด: เปิดจากที่เก็บไว้ทันที แล้วโหลดตัวใหม่เบื้องหลัง
+  return Promise.race([net.then(x=>x.ok?x:keep(),keep),new Promise(s=>setTimeout(()=>s(keep()),1200))])})());
 });
