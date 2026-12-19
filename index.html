@@ -350,14 +350,13 @@ table.rpt{min-width:0;width:100%;font-size:12px}table.rpt td,table.rpt th{paddin
   <img class="biglogo" id="logoLogin" alt="B&amp;L">
   <h1>B&amp;L</h1>
   <p>เข้าสู่ระบบเพื่อจัดการสต็อก ยอดขาย และกำไรของร้าน</p>
-  <div class="ltabs"><button id="ltG" class="on" onclick="lTab('g')">📧 Gmail</button><button id="ltP" onclick="lTab('p')">📱 เบอร์โทรศัพท์</button></div>
+  <div class="ltabs" id="ltabs"><button id="ltG" class="on" onclick="lTab('g')">📧 Gmail</button><button id="ltP" onclick="lTab('p')">📱 เบอร์โทรศัพท์</button></div>
   <div id="gpanel">
    <p>เข้าสู่ระบบด้วยบัญชี Gmail</p>
    <div id="gbtn"></div>
    <p id="lm"></p>
    <div id="setup" hidden>
-    <p>ยังไม่ได้ใส่ Google Client ID ในไฟล์ index.html (ดูตัวแปร CLIENT_ID ด้านบนของสคริปต์)</p>
-    <button class="btn" onclick="demo=true;start()">เข้าแบบทดลอง (ยังไม่ล็อกอิน)</button>
+    <button class="lnk" style="color:inherit;text-decoration:underline;background:none" onclick="demo=true;start()">ใช้แบบไม่ล็อกอิน (ข้อมูลอยู่ในเครื่องนี้เท่านั้น)</button>
    </div>
   </div>
   <div id="ppanel" hidden>
@@ -652,7 +651,7 @@ table.rpt{min-width:0;width:100%;font-size:12px}table.rpt td,table.rpt th{paddin
 <script>
 
 // ===== ตั้งค่า: ใส่ Google Client ID ของคุณตรงนี้ =====
-const CLIENT_ID='ใส่_CLIENT_ID_ที่นี่.apps.googleusercontent.com';
+const CLIENT_ID='211593870559-1rra4veodaa2fuen90mk4mkhoecho82r.apps.googleusercontent.com';
 // ถ้าอยากให้เฉพาะ Gmail บางบัญชีเข้าได้ ใส่ไว้ เช่น ['myshop@gmail.com'] (เว้นว่าง = Gmail ใดก็ได้)
 const ALLOWED=[];
 // =====================================================
@@ -685,6 +684,11 @@ Object.assign(LO,{"เรียงสินค้าตาม": "ຈັດລຽ
 Object.assign(LX.en,{"เรียงสินค้าตาม": "Sort products by", "ปรับขนาดสินค้า": "Product size", "▦ ตาราง": "▦ Grid", "☰ รายการ": "☰ List", "📂 แยกตามรุ่น": "📂 By model", "เรียง: ชื่อ ก-ฮ / A-Z": "Sort: name A-Z", "เรียง: เพิ่มล่าสุดก่อน": "Sort: newest first", "เรียง: เหลือน้อยก่อน": "Sort: lowest stock first", "เรียง: ราคาสูงก่อน": "Sort: highest price first", "เรียง: ราคาต่ำก่อน": "Sort: lowest price first", "เรียง: จัดเอง (ลากวาง)": "Sort: my own order (drag)", "จับจุด ⠿ ที่สินค้า แล้วลากไปวางตรงที่ต้องการ": "Hold the ⠿ on a product and drag it where you want", "ลากเพื่อย้ายสินค้า": "Drag to move product", "ไม่พบสินค้าที่ค้นหา": "No matching products"});
 Object.assign(LX.zh,{"เรียงสินค้าตาม": "商品排序方式", "ปรับขนาดสินค้า": "调整商品大小", "▦ ตาราง": "▦ 网格", "☰ รายการ": "☰ 列表", "📂 แยกตามรุ่น": "📂 按型号", "เรียง: ชื่อ ก-ฮ / A-Z": "排序：名称 A-Z", "เรียง: เพิ่มล่าสุดก่อน": "排序：最新添加", "เรียง: เหลือน้อยก่อน": "排序：库存少优先", "เรียง: ราคาสูงก่อน": "排序：价格从高到低", "เรียง: ราคาต่ำก่อน": "排序：价格从低到高", "เรียง: จัดเอง (ลากวาง)": "排序：自定义（拖动）", "จับจุด ⠿ ที่สินค้า แล้วลากไปวางตรงที่ต้องการ": "按住商品上的 ⠿ 拖到想要的位置", "ลากเพื่อย้ายสินค้า": "拖动以移动商品", "ไม่พบสินค้าที่ค้นหา": "未找到匹配的商品"});
 Object.assign(LX.hmn,{"เรียงสินค้าตาม": "Teeb khoom raws", "ปรับขนาดสินค้า": "Hloov qhov loj me", "▦ ตาราง": "▦ Duab", "☰ รายการ": "☰ Npe", "📂 แยกตามรุ่น": "📂 Cais raws qauv", "เรียง: ชื่อ ก-ฮ / A-Z": "Teeb: npe A-Z", "เรียง: เพิ่มล่าสุดก่อน": "Teeb: tshiab ua ntej", "เรียง: เหลือน้อยก่อน": "Teeb: seem tsawg ua ntej", "เรียง: ราคาสูงก่อน": "Teeb: nqi siab ua ntej", "เรียง: ราคาต่ำก่อน": "Teeb: nqi qis ua ntej", "เรียง: จัดเอง (ลากวาง)": "Teeb: kuv teeb (luag)", "จับจุด ⠿ ที่สินค้า แล้วลากไปวางตรงที่ต้องการ": "Tuav lub ⠿ ntawm khoom ces luag mus tso qhov koj xav tau", "ลากเพื่อย้ายสินค้า": "Luag kom txav khoom", "ไม่พบสินค้าที่ค้นหา": "Nrhiav tsis pom khoom"});
+/* ซิงก์และล็อกอิน (v2.30.0) */
+Object.assign(LO,{"ใช้แบบไม่ล็อกอิน (ข้อมูลอยู่ในเครื่องนี้เท่านั้น)": "ໃຊ້ແບບບໍ່ເຂົ້າລະບົບ (ຂໍ້ມູນຢູ່ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ)", "กำลังเข้าสู่ระบบ...": "ກຳລັງເຂົ້າສູ່ລະບົບ...", "ต่อเซิร์ฟเวอร์ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่": "ເຊື່ອມຕໍ່ເຊີບເວີບໍ່ໄດ້ ກວດອິນເຕີເນັດແລ້ວລອງໃໝ່", "ยังมีข้อมูลที่ส่งขึ้นเซิร์ฟเวอร์ไม่หมด ข้อมูลจะอยู่ในเครื่องนี้และส่งต่อเมื่อล็อกอินบัญชีเดิมอีกครั้ง ออกจากระบบเลยไหม?": "ຍັງມີຂໍ້ມູນທີ່ສົ່ງຂຶ້ນເຊີບເວີບໍ່ໝົດ ຂໍ້ມູນຈະຢູ່ໃນເຄື່ອງນີ້ ແລະ ສົ່ງຕໍ່ເມື່ອເຂົ້າບັນຊີເກົ່າອີກຄັ້ງ ອອກຈາກລະບົບເລີຍບໍ?", "สินค้านี้ถูกลบจากอีกเครื่องแล้ว": "ສິນຄ້ານີ້ຖືກລຶບຈາກອີກເຄື່ອງແລ້ວ", "ไม่ได้ล็อกอิน": "ບໍ່ໄດ້ເຂົ້າລະບົບ", "พบข้อมูลร้านเดิมในเครื่องนี้ (สินค้า": "ພົບຂໍ້ມູນຮ້ານເກົ່າໃນເຄື່ອງນີ້ (ສິນຄ້າ", " รายการ บิล ": " ລາຍການ ບິນ ", " ใบ)\nต้องการย้ายเข้าบัญชีนี้ไหม? ข้อมูลเดิมในเครื่องจะยังอยู่ ไม่ถูกลบ": " ໃບ)\nຕ້ອງການຍ້າຍເຂົ້າບັນຊີນີ້ບໍ? ຂໍ້ມູນເກົ່າໃນເຄື່ອງຈະຍັງຢູ່ ບໍ່ຖືກລຶບ", "โหลดข้อมูลร้านจากบัญชีนี้แล้ว ส่วนข้อมูลเดิมที่เคยใช้ในเครื่องนี้แบบไม่ล็อกอินยังอยู่ครบ ไม่ได้นำมารวม": "ໂຫຼດຂໍ້ມູນຮ້ານຈາກບັນຊີນີ້ແລ້ວ ສ່ວນຂໍ້ມູນເກົ່າທີ່ເຄີຍໃຊ້ໃນເຄື່ອງນີ້ແບບບໍ່ເຂົ້າລະບົບຍັງຢູ່ຄົບ ບໍ່ໄດ້ນຳມາລວມ", "จะลบสินค้า": "ຈະລຶບສິນຄ້າ", "รายการออกจากทุกเครื่องในบัญชีนี้ ยืนยันไหม?": "ລາຍການອອກຈາກທຸກເຄື່ອງໃນບັນຊີນີ້ ຢືນຢັນບໍ?", "ยังไม่เชื่อมเซิร์ฟเวอร์": "ຍັງບໍ່ເຊື່ອມຕໍ່ເຊີບເວີ", "กำลังซิงก์...": "ກຳລັງຊິ້ງ...", "ซิงก์แล้ว ✓": "ຊິ້ງແລ້ວ ✓", "รอเน็ต จะส่งให้เองเมื่อเน็ตกลับมา": "ລໍຖ້າເນັດ ຈະສົ່ງໃຫ້ເອງເມື່ອເນັດກັບມາ", "ต้องล็อกอินใหม่เพื่อซิงก์": "ຕ້ອງເຂົ້າລະບົບໃໝ່ເພື່ອຊິ້ງ", "ร้านนี้ถูกระงับการซิงก์ กรุณาติดต่อผู้ดูแล": "ຮ້ານນີ້ຖືກລະງັບການຊິ້ງ ກະລຸນາຕິດຕໍ່ຜູ້ດູແລ", "ซิงก์ไม่สำเร็จ จะลองใหม่เอง": "ຊິ້ງບໍ່ສຳເລັດ ຈະລອງໃໝ່ເອງ", "☁️ ซิงก์ทุกเครื่อง": "☁️ ຊິ້ງທຸກເຄື່ອງ", "ตอนนี้ใช้แบบไม่ล็อกอิน ข้อมูลอยู่ในเครื่องนี้เท่านั้น ล็อกอินด้วย Gmail เพื่อให้มือถือและคอมเห็นข้อมูลเดียวกัน": "ຕອນນີ້ໃຊ້ແບບບໍ່ເຂົ້າລະບົບ ຂໍ້ມູນຢູ່ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ ເຂົ້າລະບົບດ້ວຍ Gmail ເພື່ອໃຫ້ມືຖື ແລະ ຄອມ ເຫັນຂໍ້ມູນດຽວກັນ", "ล็อกอินด้วย Gmail": "ເຂົ້າລະບົບດ້ວຍ Gmail", "ซิงก์ล่าสุด": "ຊິ້ງລ່າສຸດ", "🔄 ซิงก์ตอนนี้": "🔄 ຊິ້ງດຽວນີ້", "ล็อกอินใหม่": "ເຂົ້າລະບົບໃໝ່", "ล็อกอิน Gmail เดียวกันบนมือถือและคอม จะเห็นสินค้า บิล และการตั้งค่าชุดเดียวกัน ถ้าเน็ตหลุดยังขายได้ตามปกติ": "ເຂົ້າ Gmail ດຽວກັນໃນມືຖື ແລະ ຄອມ ຈະເຫັນສິນຄ້າ ບິນ ແລະ ການຕັ້ງຄ່າຊຸດດຽວກັນ ຖ້າເນັດຫຼຸດຍັງຂາຍໄດ້ຕາມປົກກະຕິ"});
+Object.assign(LX.en,{"ใช้แบบไม่ล็อกอิน (ข้อมูลอยู่ในเครื่องนี้เท่านั้น)": "Use without signing in (data stays on this device only)", "กำลังเข้าสู่ระบบ...": "Signing in...", "ต่อเซิร์ฟเวอร์ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่": "Cannot reach the server. Check the internet and try again", "ยังมีข้อมูลที่ส่งขึ้นเซิร์ฟเวอร์ไม่หมด ข้อมูลจะอยู่ในเครื่องนี้และส่งต่อเมื่อล็อกอินบัญชีเดิมอีกครั้ง ออกจากระบบเลยไหม?": "Some data has not been sent to the server yet. It stays on this device and will be sent when you sign in to the same account again. Sign out now?", "สินค้านี้ถูกลบจากอีกเครื่องแล้ว": "This product was already deleted on another device", "ไม่ได้ล็อกอิน": "Not signed in", "พบข้อมูลร้านเดิมในเครื่องนี้ (สินค้า": "Found existing shop data on this device (products:", " รายการ บิล ": " items, bills: ", " ใบ)\nต้องการย้ายเข้าบัญชีนี้ไหม? ข้อมูลเดิมในเครื่องจะยังอยู่ ไม่ถูกลบ": ")\nMove it into this account? The original data on this device is kept.", "โหลดข้อมูลร้านจากบัญชีนี้แล้ว ส่วนข้อมูลเดิมที่เคยใช้ในเครื่องนี้แบบไม่ล็อกอินยังอยู่ครบ ไม่ได้นำมารวม": "Loaded the shop data from this account. The older data used on this device without signing in is still there and was not mixed in.", "จะลบสินค้า": "This will delete products:", "รายการออกจากทุกเครื่องในบัญชีนี้ ยืนยันไหม?": "items from every device on this account. Confirm?", "ยังไม่เชื่อมเซิร์ฟเวอร์": "Not connected to the server yet", "กำลังซิงก์...": "Syncing...", "ซิงก์แล้ว ✓": "Synced ✓", "รอเน็ต จะส่งให้เองเมื่อเน็ตกลับมา": "Waiting for internet, will send automatically", "ต้องล็อกอินใหม่เพื่อซิงก์": "Sign in again to sync", "ร้านนี้ถูกระงับการซิงก์ กรุณาติดต่อผู้ดูแล": "Sync is suspended for this shop. Please contact the administrator", "ซิงก์ไม่สำเร็จ จะลองใหม่เอง": "Sync failed, will retry automatically", "☁️ ซิงก์ทุกเครื่อง": "☁️ Sync all devices", "ตอนนี้ใช้แบบไม่ล็อกอิน ข้อมูลอยู่ในเครื่องนี้เท่านั้น ล็อกอินด้วย Gmail เพื่อให้มือถือและคอมเห็นข้อมูลเดียวกัน": "You are not signed in, so data stays on this device only. Sign in with Gmail so your phone and computer share the same data", "ล็อกอินด้วย Gmail": "Sign in with Gmail", "ซิงก์ล่าสุด": "Last synced", "🔄 ซิงก์ตอนนี้": "🔄 Sync now", "ล็อกอินใหม่": "Sign in again", "ล็อกอิน Gmail เดียวกันบนมือถือและคอม จะเห็นสินค้า บิล และการตั้งค่าชุดเดียวกัน ถ้าเน็ตหลุดยังขายได้ตามปกติ": "Sign in to the same Gmail on phone and computer to see the same products, bills and settings. You can keep selling when the internet drops"});
+Object.assign(LX.zh,{"ใช้แบบไม่ล็อกอิน (ข้อมูลอยู่ในเครื่องนี้เท่านั้น)": "不登录使用（数据仅保存在本设备）", "กำลังเข้าสู่ระบบ...": "正在登录...", "ต่อเซิร์ฟเวอร์ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่": "无法连接服务器，请检查网络后重试", "ยังมีข้อมูลที่ส่งขึ้นเซิร์ฟเวอร์ไม่หมด ข้อมูลจะอยู่ในเครื่องนี้และส่งต่อเมื่อล็อกอินบัญชีเดิมอีกครั้ง ออกจากระบบเลยไหม?": "还有数据未上传到服务器。数据会保留在本设备，下次登录同一账号时继续上传。现在退出吗？", "สินค้านี้ถูกลบจากอีกเครื่องแล้ว": "该商品已在另一台设备上删除", "ไม่ได้ล็อกอิน": "未登录", "พบข้อมูลร้านเดิมในเครื่องนี้ (สินค้า": "在本设备发现原有店铺数据（商品", " รายการ บิล ": " 项，账单 ", " ใบ)\nต้องการย้ายเข้าบัญชีนี้ไหม? ข้อมูลเดิมในเครื่องจะยังอยู่ ไม่ถูกลบ": " 张）\n要移到此账号吗？本设备的原有数据会保留，不会删除。", "โหลดข้อมูลร้านจากบัญชีนี้แล้ว ส่วนข้อมูลเดิมที่เคยใช้ในเครื่องนี้แบบไม่ล็อกอินยังอยู่ครบ ไม่ได้นำมารวม": "已从此账号加载店铺数据。本设备未登录时使用的旧数据仍完整保留，未合并。", "จะลบสินค้า": "将删除商品", "รายการออกจากทุกเครื่องในบัญชีนี้ ยืนยันไหม?": "项，并从此账号的所有设备中移除。确认吗？", "ยังไม่เชื่อมเซิร์ฟเวอร์": "尚未连接服务器", "กำลังซิงก์...": "正在同步...", "ซิงก์แล้ว ✓": "已同步 ✓", "รอเน็ต จะส่งให้เองเมื่อเน็ตกลับมา": "等待网络，恢复后自动上传", "ต้องล็อกอินใหม่เพื่อซิงก์": "需重新登录才能同步", "ร้านนี้ถูกระงับการซิงก์ กรุณาติดต่อผู้ดูแล": "该店铺的同步已暂停，请联系管理员", "ซิงก์ไม่สำเร็จ จะลองใหม่เอง": "同步失败，将自动重试", "☁️ ซิงก์ทุกเครื่อง": "☁️ 同步所有设备", "ตอนนี้ใช้แบบไม่ล็อกอิน ข้อมูลอยู่ในเครื่องนี้เท่านั้น ล็อกอินด้วย Gmail เพื่อให้มือถือและคอมเห็นข้อมูลเดียวกัน": "当前未登录，数据仅在本设备。用 Gmail 登录后，手机和电脑可看到相同数据", "ล็อกอินด้วย Gmail": "用 Gmail 登录", "ซิงก์ล่าสุด": "上次同步", "🔄 ซิงก์ตอนนี้": "🔄 立即同步", "ล็อกอินใหม่": "重新登录", "ล็อกอิน Gmail เดียวกันบนมือถือและคอม จะเห็นสินค้า บิล และการตั้งค่าชุดเดียวกัน ถ้าเน็ตหลุดยังขายได้ตามปกติ": "手机和电脑登录同一 Gmail，即可看到相同的商品、账单和设置。断网时仍可正常销售"});
+Object.assign(LX.hmn,{"ใช้แบบไม่ล็อกอิน (ข้อมูลอยู่ในเครื่องนี้เท่านั้น)": "Siv tsis nkag (ntaub ntawv nyob hauv lub no xwb)", "กำลังเข้าสู่ระบบ...": "Tab tom nkag...", "ต่อเซิร์ฟเวอร์ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่": "Txuas tsis tau server. Kuaj internet es sim dua", "ยังมีข้อมูลที่ส่งขึ้นเซิร์ฟเวอร์ไม่หมด ข้อมูลจะอยู่ในเครื่องนี้และส่งต่อเมื่อล็อกอินบัญชีเดิมอีกครั้ง ออกจากระบบเลยไหม?": "Tseem muaj ntaub ntawv tsis tau xa mus server. Nws nyob hauv lub no thiab yuav xa thaum nkag tus account qub dua. Tawm tam sim no?", "สินค้านี้ถูกลบจากอีกเครื่องแล้ว": "Yam khoom no raug tshem hauv lwm lub lawm", "ไม่ได้ล็อกอิน": "Tsis tau nkag", "พบข้อมูลร้านเดิมในเครื่องนี้ (สินค้า": "Pom ntaub ntawv khw qub hauv lub no (khoom", " รายการ บิล ": " yam, daim nqi ", " ใบ)\nต้องการย้ายเข้าบัญชีนี้ไหม? ข้อมูลเดิมในเครื่องจะยังอยู่ ไม่ถูกลบ": ")\nXa mus rau tus account no? Ntaub ntawv qub tseem nyob, tsis raug tshem.", "โหลดข้อมูลร้านจากบัญชีนี้แล้ว ส่วนข้อมูลเดิมที่เคยใช้ในเครื่องนี้แบบไม่ล็อกอินยังอยู่ครบ ไม่ได้นำมารวม": "Tau rub ntaub ntawv ntawm tus account no. Cov ntaub ntawv qub hauv lub no tseem nyob, tsis tau muab sib xyaw.", "จะลบสินค้า": "Yuav tshem khoom", "รายการออกจากทุกเครื่องในบัญชีนี้ ยืนยันไหม?": "yam tawm ntawm txhua lub hauv tus account no. Paub tseeb?", "ยังไม่เชื่อมเซิร์ฟเวอร์": "Tsis tau txuas server", "กำลังซิงก์...": "Tab tom sync...", "ซิงก์แล้ว ✓": "Sync tiav ✓", "รอเน็ต จะส่งให้เองเมื่อเน็ตกลับมา": "Tos internet, yuav xa nws tus kheej", "ต้องล็อกอินใหม่เพื่อซิงก์": "Yuav tsum nkag dua kom sync", "ร้านนี้ถูกระงับการซิงก์ กรุณาติดต่อผู้ดูแล": "Lub khw no raug nres sync. Thov hu tus saib xyuas", "ซิงก์ไม่สำเร็จ จะลองใหม่เอง": "Sync tsis tau, yuav sim dua nws tus kheej", "☁️ ซิงก์ทุกเครื่อง": "☁️ Sync txhua lub", "ตอนนี้ใช้แบบไม่ล็อกอิน ข้อมูลอยู่ในเครื่องนี้เท่านั้น ล็อกอินด้วย Gmail เพื่อให้มือถือและคอมเห็นข้อมูลเดียวกัน": "Koj tsis tau nkag, ntaub ntawv nyob hauv lub no xwb. Nkag nrog Gmail kom xov tooj thiab computer pom ib yam", "ล็อกอินด้วย Gmail": "Nkag nrog Gmail", "ซิงก์ล่าสุด": "Sync zaum kawg", "🔄 ซิงก์ตอนนี้": "🔄 Sync tam sim no", "ล็อกอินใหม่": "Nkag dua", "ล็อกอิน Gmail เดียวกันบนมือถือและคอม จะเห็นสินค้า บิล และการตั้งค่าชุดเดียวกัน ถ้าเน็ตหลุดยังขายได้ตามปกติ": "Nkag tib lub Gmail hauv xov tooj thiab computer yuav pom khoom, daim nqi thiab kev teeb ib yam. Internet tu los tseem muag tau"});
 const KEYS=Object.keys(LO).sort((a,b)=>b.length-a.length);
 const TRC=new Map();let TRL='';
 const tr=t=>{t=String(t);
@@ -736,23 +740,27 @@ function msg(t){$('#lm').textContent=t;applyLang()}
 function jwt(t){const b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(b))))}
 const okUser=u=>okMail(u.email)||(/^tel:\+\d{8,15}$/.test(u.email)&&!!u.tok&&!!AUTH_API);
 function okMail(em){return /@gmail\.com$/.test(em)&&(!ALLOWED.length||ALLOWED.includes(em))}
-function onCred(r){
+async function onCred(r){
  try{
   const p=jwt(r.credential),em=String(p.email).toLowerCase();
   if(p.aud!==CLIENT_ID||!p.email_verified)return msg('ล็อกอินไม่สำเร็จ ลองใหม่อีกครั้ง');
   if(!/@gmail\.com$/.test(em))return msg('ใช้ได้เฉพาะบัญชี Gmail');
   if(!okMail(em))return msg('บัญชีนี้ไม่ได้รับอนุญาตให้ใช้งาน');
+  msg('กำลังเข้าสู่ระบบ...');
+  ssSet(await sbRaw('/auth/v1/token?grant_type=id_token',{body:{provider:'google',id_token:r.credential,nonce:GN}}));
   user={email:em,name:p.name,pic:p.picture};
-  localStorage.setItem('shop_user',JSON.stringify(user));start();
- }catch(e){msg('ล็อกอินไม่สำเร็จ ลองใหม่อีกครั้ง')}
+  localStorage.setItem('shop_user',JSON.stringify(user));msg('');start();
+ }catch(e){console.error(e);if(e&&e.kind==='net')return msg('ต่อเซิร์ฟเวอร์ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่');msg('ล็อกอินไม่สำเร็จ ลองใหม่อีกครั้ง')}
 }
+const GN=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
 function initG(){
  if(!CONFIGURED||!window.google)return;
- google.accounts.id.initialize({client_id:CLIENT_ID,callback:onCred});
- google.accounts.id.renderButton($('#gbtn'),{theme:'filled_blue',size:'large',text:'signin_with',locale:'th',width:280});
+ google.accounts.id.initialize({client_id:CLIENT_ID,callback:onCred,nonce:sha256(GN)});
+ google.accounts.id.renderButton($('#gbtn'),{theme:'filled_blue',size:'large',text:'signin_with',locale:{lo:'lo',th:'th',zh:'zh_CN'}[lang]||'en',width:280});
 }
-function logout(){
- localStorage.removeItem('shop_user');
+async function logout(){
+ if(user&&SS&&SY){await cloudTick(true);if((CL.dirty||SY.q.length)&&!await ask('ยังมีข้อมูลที่ส่งขึ้นเซิร์ฟเวอร์ไม่หมด ข้อมูลจะอยู่ในเครื่องนี้และส่งต่อเมื่อล็อกอินบัญชีเดิมอีกครั้ง ออกจากระบบเลยไหม?'))return}
+ localStorage.removeItem('shop_user');ssSet(null);
  try{google.accounts.id.disableAutoSelect()}catch(e){}
  location.reload();
 }
@@ -760,7 +768,7 @@ function start(){
  if(user&&!okUser(user))user=null;
  if(!user&&!demo){
   $('#login').hidden=false;$('#app').hidden=true;
-  $('#setup').hidden=CONFIGURED||!!AUTH_API;$('#gbtn').hidden=!CONFIGURED;applyLang();return;
+  $('#setup').hidden=false;$('#ltabs').hidden=!AUTH_API;$('#gbtn').hidden=!CONFIGURED;applyLang();return;
  }
  const key='shop_v2_'+(user?user.email:'demo');
  if(IDBL[key]!==2){IDBL[key]=1;idbGet(key).then(v=>{IDBC[key]=v}).catch(()=>{IDBBAD[key]=1}).finally(()=>{IDBL[key]=2;start()});return}
@@ -776,7 +784,7 @@ function start(){
   else db=a||b;
   try{const bk=JSON.parse(localStorage.getItem('shop_ocb_'+K)||'null');if(db&&bk&&bk.h&&!(db.cfg&&db.cfg.oc)){db.cfg=db.cfg||{};db.cfg.oc=bk;SV.ocRestored=1}}catch(e){}}
  db=db||{products:[],sales:[],pays:[],seq:250100};
- migrate();SV.n=db.sales.length;SV.pn=(db.pays||[]).length;SV.seen=db._t||0;SV.stale=SV.block=SV.shr=false;syncTabs();if(SV.ocRestored){SV.ocRestored=0;logAct('กู้คืนรหัสเจ้าของจากสำเนาสำรอง (ตรวจพบว่ารหัสหายผิดปกติ)')}ensureIds();refreshLogo();applyRole();syncNav();applyTheme();if(needLock())lockNow();snapAuto();askPersist();fsLoad().then(()=>{fsSoon();fsRefresh()});save(true);setTimeout(()=>{try{if(db.sales.length&&(!db.lastExport||Date.now()-db.lastExport>30*864e5))info('⚠ ยังไม่ได้ดาวน์โหลดไฟล์สำรองเกิน 30 วัน (ตั้งค่า → สำรองข้อมูล)',1);else{const a=auditSys();if(a.E.length)alert('⚠️ ตรวจพบข้อผิดพลาด '+a.E.length+' รายการ ไปที่ ตั้งค่า → สำรองข้อมูล → ตรวจสอบความแม่นยำ เพื่อดูรายละเอียด')}}catch(e){}},2500);
+ migrate();SV.n=db.sales.length;SV.pn=(db.pays||[]).length;SV.seen=db._t||0;SV.stale=SV.block=SV.shr=false;syncTabs();if(SV.ocRestored){SV.ocRestored=0;logAct('กู้คืนรหัสเจ้าของจากสำเนาสำรอง (ตรวจพบว่ารหัสหายผิดปกติ)')}ensureIds();refreshLogo();applyRole();syncNav();applyTheme();if(needLock())lockNow();snapAuto();askPersist();fsLoad().then(()=>{fsSoon();fsRefresh()});save(true);cloudStart();setTimeout(()=>{try{if(db.sales.length&&(!db.lastExport||Date.now()-db.lastExport>30*864e5))info('⚠ ยังไม่ได้ดาวน์โหลดไฟล์สำรองเกิน 30 วัน (ตั้งค่า → สำรองข้อมูล)',1);else{const a=auditSys();if(a.E.length)alert('⚠️ ตรวจพบข้อผิดพลาด '+a.E.length+' รายการ ไปที่ ตั้งค่า → สำรองข้อมูล → ตรวจสอบความแม่นยำ เพื่อดูรายละเอียด')}}catch(e){}},2500);
  $('#login').hidden=true;$('#app').hidden=false;
  go('sell');
 }
@@ -788,7 +796,7 @@ const idbGet=k=>mdb().then(d=>new Promise((res,rej)=>{const q=d.transaction('d')
 const idbPut=(k,v)=>mdb().then(d=>new Promise((res,rej)=>{const t=d.transaction('d','readwrite');t.objectStore('d').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}));
 function syncTabs(){   // two open tabs must never overwrite each other's newer data
  try{if(BC){BC.close();BC=null}if(!window.BroadcastChannel)return;BC=new BroadcastChannel('bl_sync_'+K);
-  BC.onmessage=e=>{if(e.data&&e.data.t>SV.seen&&!SV.stale){SV.stale=true;ask('มีการเปิดระบบนี้จากแท็บหรือหน้าต่างอื่น และมีข้อมูลใหม่กว่า หน้านี้จึงหยุดบันทึกเพื่อป้องกันข้อมูลทับกัน กดตกลงเพื่อโหลดข้อมูลล่าสุด',undefined,1).then(()=>location.reload())}}}catch(e){}
+  BC.onmessage=e=>{if(e.data&&e.data.sy){db._sy=e.data.sy;return}if(e.data&&e.data.t>SV.seen&&!SV.stale){SV.stale=true;ask('มีการเปิดระบบนี้จากแท็บหรือหน้าต่างอื่น และมีข้อมูลใหม่กว่า หน้านี้จึงหยุดบันทึกเพื่อป้องกันข้อมูลทับกัน กดตกลงเพื่อโหลดข้อมูลล่าสุด',undefined,1).then(()=>location.reload())}}}catch(e){}
 }
 function flushDb(quiet){
  if(SV.stale||SV.block)return;
@@ -805,7 +813,7 @@ function flushDb(quiet){
   .catch(()=>{try{localStorage.setItem(k,j);done()}catch(e){if(Date.now()-SV.warn>6e4){SV.warn=Date.now();alert('บันทึกข้อมูลไม่ได้ ลองดาวน์โหลดสำรองข้อมูลไว้ก่อน')}}})
   .finally(()=>{SV.busy=false;if(SV.pend){SV.pend=false;const q=!SV.pu;SV.pu=false;flushDb(q)}});
 }
-const save=q=>{if(SV.busy){SV.pend=true;if(!q)SV.pu=true}else flushDb(q);fsSoon()};
+const save=q=>{if(SV.busy){SV.pend=true;if(!q)SV.pu=true}else flushDb(q);fsSoon();if(!q&&user)cloudSoon()};
 const fm=n=>{const f=cfg('nf'),o={maximumFractionDigits:2};if((cur==='USD'||cur==='CNY')&&!Number.isInteger(+n||0))o.minimumFractionDigits=2;if(f==='none')o.useGrouping=false;return Number(n||0).toLocaleString({eu:'de-DE',sp:'fr-FR'}[f]||'en-US',o)};
 const uid=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -929,7 +937,7 @@ function calPick(k){const e=CAL.e;document.getElementById('calp').close();e._v=k
 (function(){const h=document.querySelector('header');if(!h)return;const u=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');u();addEventListener('resize',u);try{new ResizeObserver(u).observe(h)}catch(e){}})();
 // ---------- navigation
 const PG={sell:['🏪','B&L'],prod:['📦','สินค้าทั้งหมด'],hist:['🕘','ประวัติการขาย'],debt:['💳','ยอดค้างชำระ'],dash:['📊','ภาพรวมร้านค้า'],stock:['🏬','มูลค่าสินค้าคงคลัง'],more:['➕','ฟีเจอร์เพิ่มเติม']};
-function net(){const d=$('#dot');if(!d)return;d.classList.toggle('off',!navigator.onLine);$('#ons').textContent=navigator.onLine?'ออนไลน์':'ออฟไลน์'}
+function net(){const d=$('#dot');if(!d)return;d.classList.toggle('off',!navigator.onLine);$('#ons').textContent=(navigator.onLine?'ออนไลน์':'ออฟไลน์')+(user&&CL.st!=='off'&&!(CL.st==='net'&&navigator.onLine===false)?' · '+CLT[CL.st]:'')}
 addEventListener('online',net);addEventListener('offline',net);
 function go(p){
  if(['prod','hist','debt','dash','stock'].includes(p)&&!can(p))p='sell';
@@ -1164,7 +1172,7 @@ function checkout(){
  const items=cart.map(l=>({pid:l.pid,name:l.name,qty:l.qty,price:l.price,cost:l.cost,...(l.dec?{dec:1}:{}),...(l.unit?{unit:l.unit}:{})})),cc=calc(items.reduce((a,i)=>a+lt(i),0));
  const lsn=[];items.forEach(i=>{const p=find(i.pid);if(p){if(p.lots){lsn.push([p,JSON.stringify(p.lots)]);lotTake(p,i.qty)}p.stock=rq3(p.stock-i.qty)}});
  db.dayNo=db.dayNo||{};const td=day(new Date());db.dayNo[td]=(db.dayNo[td]||0)+1;
- const s={id:uid(),dno:db.dayNo[td],no:(db.billSeq=Math.max(db.billSeq||0,db.sales.reduce((a,b)=>Math.max(a,b.no),0))+1),date:new Date().toISOString(),items,sub:cc.sub,tax:cc.tax,rnd:cc.rnd,total:cc.total,by:ME?ME.name:'',sid:ME?ME.sid:'',dev:devId(),slip:curSlip,method,customer:c,...(!$('#tbl').hidden&&$('#tbl').value.trim()?{tbl:$('#tbl').value.trim().slice(0,30)}:{})};
+ const s={id:uid(),dno:db.dayNo[td],no:nxNo(),date:new Date().toISOString(),items,sub:cc.sub,tax:cc.tax,rnd:cc.rnd,total:cc.total,by:ME?ME.name:'',sid:ME?ME.sid:'',dev:devId(),slip:curSlip,method,customer:c,...(!$('#tbl').hidden&&$('#tbl').value.trim()?{tbl:$('#tbl').value.trim().slice(0,30)}:{})};
  {const bad=Math.abs(items.reduce((a,i)=>a+lt(i),0)-s.sub)>0.02||!isFinite(s.total)||s.total<0;if(bad){alert('ระบบคำนวณยอดไม่ตรงกัน ยกเลิกการขายเพื่อความปลอดภัย กรุณาลองใหม่');items.forEach(i=>{const p=find(i.pid);if(p)p.stock=rq3(p.stock+i.qty)});lsn.reverse().forEach(x=>{x[0].lots=JSON.parse(x[1])});db.dayNo[td]--;db.billSeq--;return}}seal(s);db.sales.push(s);logAct('ขายบิล #'+s.dno+' ฿'+fm(s.total));save();curSlip='';$('#slipOk').textContent='';
  cart=[];$('#cust').value='';$('#tbl').value='';$('#q').value='';method='cash';$$('.pay').forEach(x=>x.classList.toggle('on',x.dataset.m==='cash'));
  sound('pay');if(s.method!=='debt')speakAmt(s.total);lowCheck(items);render();afterSale(s.id);
@@ -1181,14 +1189,14 @@ function setPaper(v){
 function billHTML(s){
  const sh=db.shop||{};
  return `<div style="text-align:center">${cfg('rLogo')?'<img src="'+LOGO+'" alt="" style="width:56px;height:56px;border-radius:10px"><br>':''}<b style="font-size:1.15em">${esc(shopName())}</b>${cfg('rAddr')&&cfg('addr')?'<br>'+esc(cfg('addr')).replace(/\r?\n/g,'<br>'):''}${cfg('rPhone')&&sh.phone?'<br>'+esc(sh.phone):''}<br>ใบเสร็จรับเงิน</div>
-  <div>${cfg('rNo')?'บิล #'+(s.dno||s.no)+'<br>':''}${fdt(s.date)}</div>${cfg('rCust')&&s.customer?'<div>ลูกค้า: '+esc(s.customer)+'</div>':''}${s.tbl?'<div>โต๊ะ/คิว: '+esc(s.tbl)+'</div>':''}<hr>
+  <div>${cfg('rNo')?'บิล #'+bno(s)+'<br>':''}${fdt(s.date)}</div>${cfg('rCust')&&s.customer?'<div>ลูกค้า: '+esc(s.customer)+'</div>':''}${s.tbl?'<div>โต๊ะ/คิว: '+esc(s.tbl)+'</div>':''}<hr>
   ${s.items.map(i=>`<div>${esc(i.name)}</div><div class="r"><span>${fq(i.qty)}${i.unit?' '+esc(uMap(i.unit)):''} × ${fm(i.price)}</span><span>${fm(lt(i))}</span></div>`).join('')}<hr>
   ${s.tax?`<div class="r"><span>VAT</span><span>฿${fm(s.tax)}</span></div>`:''}${s.rnd?`<div class="r"><span>ปัดเศษ</span><span>${fm(s.rnd)}</span></div>`:''}
   <div class="r"><b>รวม</b><b>฿${fm(s.total)}</b></div><div>ชำระ: ${MN[s.method]}</div>${s.by?'<div>'+esc(s.by)+'</div>':''}<div style="text-align:center;margin-top:6px">${esc(cfg('rFoot'))}</div>${cfg('rBc')?bcSvg(bcBill(s)):''}`;
 }
 function showBill(id){
  const s=db.sales.find(x=>x.id===id);if(!s)return;
- curBill=id;const h=billHTML(s);$('#billh').textContent='บิล #'+(s.dno||s.no)+' · '+fdt(s.date);
+ curBill=id;const h=billHTML(s);$('#billh').textContent='บิล #'+bno(s)+' · '+fdt(s.date);
  $('#billbox').innerHTML=h;
  setPaper(localStorage.getItem('shop_paper')||'58');
  if(!$('#dbill').open)$('#dbill').showModal();
@@ -1251,7 +1259,7 @@ function billOps(s){
  if(cfg('rAddr')&&cfg('addr'))String(cfg('addr')).split(/\r?\n/).filter(x=>x.trim()).forEach(x=>o.push({c:1,t:x.trim()}));
  if(cfg('rPhone')&&sh.phone)o.push({c:1,t:sh.phone});
  o.push({c:1,t:tr('ใบเสร็จรับเงิน')});
- if(cfg('rNo'))o.push({t:tr('บิล')+' #'+(s.dno||s.no)});
+ if(cfg('rNo'))o.push({t:tr('บิล')+' #'+bno(s)});
  o.push({t:fdt(s.date)});
  if(cfg('rCust')&&s.customer)o.push({t:tr('ลูกค้า')+': '+s.customer});
  if(s.tbl)o.push({t:tr('โต๊ะ/คิว')+': '+s.tbl});
@@ -1370,16 +1378,16 @@ function apToggle(){apSet(!AP());info(AP()?'🖨 เปิดพิมพ์บ�
 function afterSale(id){
  const s=db.sales.find(x=>x.id===id);if(!s)return;
  if(AP()){autoPrint(id);return}
- if(localStorage.getItem('shop_pafter')==='none'){info('✔ ขายสำเร็จ บิล #'+(s.dno||s.no)+' (พิมพ์ภายหลังได้ที่หน้าประวัติ)');return}
+ if(localStorage.getItem('shop_pafter')==='none'){info('✔ ขายสำเร็จ บิล #'+bno(s)+' (พิมพ์ภายหลังได้ที่หน้าประวัติ)');return}
  showBill(id);
 }
 async function autoPrint(id){
  const s=db.sales.find(x=>x.id===id);if(!s)return;const n=APCOPIES(),pp=localStorage.getItem('shop_paper')||'58';
- if(PTYPE()==='sys'){setPaper(pp);fillReceipt(Array(n).fill(s));markPrinted([s.id],true);setTimeout(()=>window.print(),50);info('🖨 พิมพ์บิลอัตโนมัติแล้ว · บิล #'+(s.dno||s.no));return}
+ if(PTYPE()==='sys'){setPaper(pp);fillReceipt(Array(n).fill(s));markPrinted([s.id],true);setTimeout(()=>window.print(),50);info('🖨 พิมพ์บิลอัตโนมัติแล้ว · บิล #'+bno(s));return}
  try{
   if(!PR&&!await connectPrinter())throw 'noconn';
   for(let i=0;i<n;i++)await PR.send(await billBytes(s,pp==='80'?576:384));
-  markPrinted([s.id],true);info('🖨 พิมพ์บิลอัตโนมัติแล้ว · บิล #'+(s.dno||s.no));
+  markPrinted([s.id],true);info('🖨 พิมพ์บิลอัตโนมัติแล้ว · บิล #'+bno(s));
  }catch(e){if(e!=='noconn'){PR=null;prStatus()}showBill(id);info('พิมพ์ไม่สำเร็จ — เปิดตัวอย่างบิลให้กดพิมพ์เอง',true)}
 }
 async function printDirect(id){
@@ -1492,7 +1500,7 @@ async function openP(id){
  {const L=bzList(),z=$('#fbz');z.hidden=!L.length;z.innerHTML='<option value="">'+tr('ประเภท: ทั่วไป (ไม่ระบุ)')+'</option>'+L.map(b=>`<option value="${b}">${BZ[b].i} ${esc(tr(BZ[b].t))}</option>`).join('');z.value=L.includes(p.biz)?p.biz:(id?'':(L.includes(newBiz)?newBiz:''));newBiz=''}
  $('#fxw').hidden=!(xf('xExp')&&!id);if(!$('#fxw').hidden){dpInit('fxp','d');$('#fxp').value=''}
  $('#fwt').hidden=!xf('xWt');$('#fuul').innerHTML=(UNITS[lang]||UNITS.th).map(u=>`<option value="${esc(u)}">`).join('');$('#fdec').value=p.dec?'1':'0';$('#fu').value=p.unit||'';
- curImg=p.img||'';showPrev();$('#dpf').showModal();
+ $('#fs').dataset.o=$('#fs').value;curImg=p.img||'';showPrev();$('#dpf').showModal();
 }
 function newBc(extra){ // next free EAN-13 (own prefix 20); `extra` = Set of codes already handed out in this batch
  let bc;do{db.bcSeq=(db.bcSeq||0)+1;const b='20'+String(db.bcSeq).padStart(10,'0');let sm=0;for(let i=0;i<12;i++)sm+=+b[i]*(i%2?3:1);bc=b+((10-sm%10)%10)}while(db.products.some(p=>p.barcode===bc)||(extra&&extra.has(bc)));
@@ -1500,11 +1508,11 @@ function newBc(extra){ // next free EAN-13 (own prefix 20); `extra` = Set of cod
 async function saveP(){
  const n=$('#fn').value.trim();if(!n){alert('ใส่ชื่อสินค้า');return}
  if(!await ownerGate('บันทึกสินค้า'))return;
- const id=$('#fid').value;
+ const id=$('#fid').value;if(id&&!find(id)){alert('สินค้านี้ถูกลบจากอีกเครื่องแล้ว');$('#dpf').close();return}
  let bc0=$('#fb').value.trim();if(!bc0&&cfg('autoBc')&&!id){bc0=newBc()}
  const o={icon:$('#fi').value.trim()||'📦',img:curImg,name:n,grp:$('#fg').value.trim().slice(0,40),barcode:bc0,cost:+$('#fc').value||0,price:+$('#fp').value||0,stock:0,min:0};
  {const ed=id?find(id):null,wt=xf('xWt');o.dec=wt?$('#fdec').value==='1':!!(ed&&ed.dec);o.unit=wt?$('#fu').value.trim().slice(0,12):(ed&&ed.unit)||'';if(!o.dec)delete o.dec;if(!o.unit)delete o.unit;
-  const pn=v=>o.dec?rq3(parseFloat(v)):parseInt(v);o.stock=pn($('#fs').value)||0;o.min=pn($('#fm').value)||0;if(o.stock<0){alert('จำนวนคงเหลือต้องไม่ติดลบ');return}}
+  const pn=v=>o.dec?rq3(parseFloat(v)):parseInt(v);o.stock=pn($('#fs').value)||0;o.min=pn($('#fm').value)||0;if(id&&$('#fs').value===$('#fs').dataset.o)o.stock=find(id).stock;else if(o.stock<0){alert('จำนวนคงเหลือต้องไม่ติดลบ');return}}
  if(o.barcode&&db.products.some(p=>bcEq(p.barcode,o.barcode)&&p.id!==id)){alert('บาร์โค้ดนี้มีอยู่แล้ว');return}
  {const z=$('#fbz');if(!z.hidden){if(z.value)o.biz=z.value}else if(id&&find(id).biz)o.biz=find(id).biz}
  if(id&&!o.biz)delete find(id).biz;
@@ -1632,7 +1640,7 @@ addEventListener('resize',()=>$$('.gscr').forEach(gUpd));
 // ---------- history
 // ---------- history: today's bills (numbered from 1 each day); other days through the calendar
 function billRow(s){
- return `<div class="rw brow"><label class="ck"><input type="checkbox" class="bsel" data-id="${s.id}" ${SEL.has(s.id)?'checked':''} onchange="selOne(this)"></label><span class="bv" role="button" tabindex="0" onclick="showBill('${s.id}')" onkeydown="if(event.key==='Enter')showBill('${s.id}')"><b>บิล #${s.dno||s.no}</b> 🧾 · ${fdt(s.date)}<br><span class="mu">${s.items.map(i=>esc(i.name)+' ×'+fq(i.qty)+(i.unit?' '+esc(uMap(i.unit)):'')).join(', ')}<br>${MN[s.method]}${s.customer?' · '+esc(s.customer):''}${s.tbl?' · 🍽 '+esc(s.tbl):''}${s.pn?`<br><span class="pbadge">🖨 พิมพ์แล้ว ${s.pn} ครั้ง · ${fdt(s.pt)}</span>`:''}</span></span>
+ return `<div class="rw brow"><label class="ck"><input type="checkbox" class="bsel" data-id="${s.id}" ${SEL.has(s.id)?'checked':''} onchange="selOne(this)"></label><span class="bv" role="button" tabindex="0" onclick="showBill('${s.id}')" onkeydown="if(event.key==='Enter')showBill('${s.id}')"><b>บิล #${bno(s)}</b> 🧾 · ${fdt(s.date)}<br><span class="mu">${s.items.map(i=>esc(i.name)+' ×'+fq(i.qty)+(i.unit?' '+esc(uMap(i.unit)):'')).join(', ')}<br>${MN[s.method]}${s.customer?' · '+esc(s.customer):''}${s.tbl?' · 🍽 '+esc(s.tbl):''}${s.pn?`<br><span class="pbadge">🖨 พิมพ์แล้ว ${s.pn} ครั้ง · ${fdt(s.pt)}</span>`:''}</span></span>
   <span style="text-align:right"><b>฿${fm(s.total)}</b><br><span class="pos pf">กำไร ฿${fm(profit(s))}</span><br>${s.slip?`<button onclick="showSlip('${s.id}')">📎</button> `:''}<button onclick="showBill('${s.id}')">🧾 ดูบิล</button> <button onclick="printReceipt('${s.id}')">${s.pn?'พิมพ์ซ้ำ':'พิมพ์'}</button></span></div>`;
 }
 function hSum(list){
@@ -1662,8 +1670,10 @@ function renderHist(){
  hList=list;selUpd();
 }
 // numbering: every day starts again from bill 1
+/* เลขบิลรายวันซ้ำกันได้เมื่อ 2 เครื่องขายพร้อมกัน: ใบที่มาทีหลังแสดงเป็น 5B, 5C */
+const DUP=new Map(),bno=s=>(s.dno||s.no)+(DUP.get(s.id)||'');
 function migrate(){
- db.v=2;db.dayNo={};
+ db.v=2;db.dayNo={};DUP.clear();{const m=new Map();db.sales.forEach(s=>{if(!s.dno)return;const k=day(s.date)+'|'+s.dno,n=(m.get(k)||0)+1;m.set(k,n);if(n>1)DUP.set(s.id,n<27?String.fromCharCode(64+n):'-'+n)})}
  db.sales.forEach(s=>{const d=day(s.date);if(s.dno)db.dayNo[d]=Math.max(db.dayNo[d]||0,s.dno)});
  db.sales.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(s=>{if(!s.dno){const d=day(s.date);db.dayNo[d]=(db.dayNo[d]||0)+1;s.dno=db.dayNo[d]}});
 }
@@ -1781,7 +1791,7 @@ function auditSys(){
  });
  const bc={};P.forEach(p=>{if(p.barcode){const k=String(p.barcode).replace(/^0+/,'');(bc[k]=bc[k]||[]).push(p.name)}});
  Object.values(bc).forEach(a=>{if(a.length>1)E.push('บาร์โค้ดซ้ำกัน: '+a.join(' / '))});
- const dn={},ids=new Set();
+ const dn={},ids=new Set(),dq={},dk=new Set();
  S.forEach(x=>{
   const t='บิล #'+(x.dno||x.no)+' ('+fdate(x.date)+'): ';
   if(ids.has(x.id))E.push(t+'รหัสบิลซ้ำ');ids.add(x.id);
@@ -1794,10 +1804,10 @@ function auditSys(){
   if(!['cash','transfer','debt'].includes(x.method))W.push(t+'วิธีชำระเงินไม่รู้จัก');
   if(x.method==='debt'&&!x.customer)E.push(t+'ค้างชำระแต่ไม่มีชื่อลูกค้า');
   const dt=new Date(x.date).getTime();if(!dt||dt>Date.now()+864e5)E.push(t+'วันที่ผิดปกติ');
-  else{const d=day(x.date);(dn[d]=dn[d]||[]).push(x.dno||0)}
+  else{const d=day(x.date);(dn[d]=dn[d]||[]).push(x.dno||0);const k=d+'|'+x.dno+'|'+(x.dev||'');if(dk.has(k))dq[d]=1;dk.add(k)}
  });
  Object.entries(dn).forEach(([d,a])=>{
-  const u=new Set(a);if(u.size<a.length)E.push('วันที่ '+d+': เลขบิลซ้ำกัน');
+  if(dq[d])E.push('วันที่ '+d+': เลขบิลซ้ำกัน');
   const mx=a.reduce((m,v)=>v>m?v:m,0);if(mx>a.length)W.push('วันที่ '+d+': เลขบิลข้าม (มี '+a.length+' บิล แต่เลขสูงสุด '+mx+')')
  });
  {const nos=new Set();let mxNo=0;S.forEach(x=>{if(num(x.no)){if(nos.has(x.no))E.push('เลขบิลรวม #'+x.no+' ซ้ำกัน');nos.add(x.no);if(x.no>mxNo)mxNo=x.no}});
@@ -1950,7 +1960,7 @@ async function importData(el){
  const f=el.files[0];if(!f)return;
  if(!await ownerGate('นำเข้าข้อมูลสำรอง (ต้องใส่รหัสทุกครั้ง)',true)){el.value='';return}
  const r=new FileReader();
- r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.products||!Array.isArray(d.sales))throw 0;const add=mergeIn(d);db={pays:[],seq:250100,...d};migrate();logAct('นำเข้าข้อมูลสำรอง');save();render();alert('นำเข้าข้อมูลแล้ว'+(add?'\nเก็บบิลที่มีอยู่ในเครื่องนี้ไว้ด้วย '+add+' บิล':''))}catch(e){alert('ไฟล์ไม่ถูกต้อง')}el.value=''};
+ r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.products||!Array.isArray(d.sales))throw 0;const add=mergeIn(d);db={pays:[],seq:250100,...d};cloudKeep();migrate();logAct('นำเข้าข้อมูลสำรอง');save();render();alert('นำเข้าข้อมูลแล้ว'+(add?'\nเก็บบิลที่มีอยู่ในเครื่องนี้ไว้ด้วย '+add+' บิล':''))}catch(e){alert('ไฟล์ไม่ถูกต้อง')}el.value=''};
  r.readAsText(f);
 }
 
@@ -1959,7 +1969,7 @@ const CFG0={addr:'',logo:'',photo:'',df:'short',tf:'24',nf:'en',tz:'',vat:0,vatm
 const cfg=k=>(db&&db.cfg&&db.cfg[k]!==undefined)?db.cfg[k]:(k==='xOn'&&db&&db.cfg&&db.cfg.repOn?1:CFG0[k]);
 let curSlip='',ME=null,idleT=0,secNo=0;
 const RESET_BUILD=false;
-const VER='2.29.0',BUILD='2026-12-19';
+const VER='2.30.0',BUILD='2026-12-19';
 function cfgSet(k,v){db.cfg=db.cfg||{};db.cfg[k]=v;logAct('แก้ไขการตั้งค่า');save();onCfg(k)}
 function cfgIn(el){const k=el.dataset.k;cfgSet(k,el.type==='checkbox'?(el.checked?1:0):(el.type==='number'||el.classList.contains('money'))?(+el.value||0):el.value)}
 function onCfg(k){
@@ -2281,7 +2291,7 @@ function csvEsc(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'"
 function dlText(name,mime,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:mime}));a.download=name;a.click()}
 function exportCSV(){
  dlText('products-'+ds(0)+'.csv','text/csv','code,name,barcode,cost,price,stock\n'+db.products.map(p=>[p.code,p.name,p.barcode,p.cost,p.price,p.stock].map(csvEsc).join(',')).join('\n'));
- setTimeout(()=>dlText('sales-'+ds(0)+'.csv','text/csv','date,bill,customer,method,total,profit,items,check_code,seller,seller_id,device_id\n'+db.sales.map(s=>[fdt(s.date),s.dno||s.no,s.customer,s.method,s.total,profit(s),s.items.map(i=>i.name+' x'+i.qty).join('; '),s.h?s.h.slice(0,12):'',s.by||'',s.sid||'',s.dev||''].map(csvEsc).join(',')).join('\n')),400);
+ setTimeout(()=>dlText('sales-'+ds(0)+'.csv','text/csv','date,bill,customer,method,total,profit,items,check_code,seller,seller_id,device_id\n'+db.sales.map(s=>[fdt(s.date),bno(s),s.customer,s.method,s.total,profit(s),s.items.map(i=>i.name+' x'+i.qty).join('; '),s.h?s.h.slice(0,12):'',s.by||'',s.sid||'',s.dev||''].map(csvEsc).join(',')).join('\n')),400);
 }
 function idb(mode,fn){return new Promise((res,rej)=>{
  if(!window.indexedDB)return rej('no idb');
@@ -2307,7 +2317,7 @@ async function loadSnaps(){
 async function snapRestore(k){
  if(!await ownerGate('กู้คืนข้อมูลสำรอง (ต้องใส่รหัสทุกครั้ง)',true))return;
  if(!await ask('กู้คืนข้อมูลของ '+k.split('|').pop()+' ใช่ไหม?\n(บิลที่มีอยู่ในเครื่องนี้จะถูกเก็บไว้ ไม่หาย)'))return;
- try{const txt=await idb('readonly',st=>st.get(k));const d=JSON.parse(txt);mergeIn(d);db={pays:[],seq:250100,...d};migrate();save();render();info('กู้คืนแล้ว')}catch(e){alert('ไฟล์ไม่ถูกต้อง')}
+ try{const txt=await idb('readonly',st=>st.get(k));const d=JSON.parse(txt);mergeIn(d);db={pays:[],seq:250100,...d};cloudKeep();migrate();save();render();info('กู้คืนแล้ว')}catch(e){alert('ไฟล์ไม่ถูกต้อง')}
 }
 
 // ===== backup files written automatically into a folder on the device (desktop Chrome/Edge), share-sheet on phones, persistent storage =====
@@ -2509,7 +2519,7 @@ function ensureIds(){
  let n=c.stSeq||0;(c.staff||[]).forEach(x=>{if(!x.sid)x.sid='ST-'+String(++n).padStart(3,'0')});c.stSeq=n;
  const d=devId();c.devices=c.devices||{};const o=c.devices[d]||{};
  let nm='';try{nm=localStorage.getItem('shop_devname')||''}catch(e){}
- c.devices[d]={name:nm||o.name||'',first:o.first||Date.now(),last:Date.now(),kind:devGuess()};
+ c.devices[d]={...(o.slot!==undefined?{slot:o.slot}:{}),name:nm||o.name||'',first:o.first||Date.now(),last:Date.now(),kind:devGuess()};
 }
 const idRow=(l,v)=>`<div class="rw"><span>${l}<br><b class="idc">${esc(v||'-')}</b></span>${v?`<button data-v="${esc(v)}" onclick="copyId(this.dataset.v)">คัดลอก</button>`:''}</div>`;
 function copyId(v){try{navigator.clipboard.writeText(v);info('คัดลอกแล้ว')}catch(e){prompt('ID',v)}}
@@ -2800,8 +2810,8 @@ function secMore(){const on=cfg('xOn'),ro=cfg('repOn');return `
   ${fC('bzSep','แยกยอดธุรกิจออกจากยอดรวมของร้าน')}
   <p class="note">เปิดอยู่: ยอดขาย ต้นทุน กำไร และกราฟในหน้าภาพรวม · ข้อ 2 สรุปรายได้ · สรุปประจำเดือนที่กระดิ่ง จะนับเฉพาะสินค้าประเภททั่วไป ส่วนยอดของมือถือ เสื้อผ้า อาหาร ดูได้ในหน้าของแต่ละธุรกิจ (ข้อ 7–9) ปิดสวิตช์นี้เพื่อให้ยอดทุกธุรกิจรวมอยู่ในยอดรวมของร้านเหมือนเดิม · บิลขาย ประวัติ ใบเสร็จ สต็อก และยอดค้างชำระไม่เปลี่ยน นับครบทุกประเภทเสมอ</p></div>`:''}
  <p class="note">ฟีเจอร์ใหม่ ๆ ในอนาคตจะมาอยู่ตรงนี้ ต่อจากข้อล่าสุด</p>`:''}`}
-function secUsers(){const L=cfg('staff')||[];return `
- <div class="rw"><span>${user?`<img src="${esc(user.pic||'')}" alt="" width="36" height="36" style="border-radius:50%;vertical-align:middle"> <b>${esc(user.name||'')}</b><br><span class="mu">${esc(user.email)}</span>`:'<span class="mu">โหมดทดลอง (ยังไม่ล็อกอิน)</span>'}</span><span class="pos">เจ้าของร้าน</span></div>
+function secUsers(){const L=cfg('staff')||[];return cloudCard()+`
+ <div class="rw"><span>${user?`<img src="${esc(user.pic||'')}" alt="" width="36" height="36" style="border-radius:50%;vertical-align:middle"> <b>${esc(user.name||'')}</b><br><span class="mu">${esc(user.email)}</span>`:'<span class="mu">ไม่ได้ล็อกอิน</span>'}</span><span class="pos">เจ้าของร้าน</span></div>
  ${L.map(x=>`<div class="rw"><span><b>${esc(x.name)}</b><br><span class="mu">${ROLES[x.role]}</span></span><button class="dl" onclick="delStaff('${x.id}')">ลบ</button></div>`).join('')}
  <div class="sbt">เพิ่ม</div>
  <div class="f2"><input id="stn" placeholder="ชื่อพนักงาน"><select id="str"><option value="cashier">พนักงานขาย</option><option value="manager">ผู้จัดการ</option></select><input id="stp" type="password" inputmode="numeric" maxlength="6" placeholder="PIN 4-6"><button onclick="addStaff()">เพิ่ม</button></div>
@@ -2886,7 +2896,7 @@ function secDev(){
  <div class="rw"><span>💻 <b>${esc(cfg('devName')||os)}</b><br><span class="mu">${os} · ${br} · ${innerWidth}×${innerHeight}</span></span><span class="pos">✓ ใช้งานอยู่</span></div>
  <div class="rw"><span>🖨 เครื่องพิมพ์ที่เชื่อมต่อ</span><span class="mu">${PR?esc(PR.name):'ยังไม่มี'}</span></div>
  <div class="rw"><span>บัญชีที่ล็อกอิน</span><span class="mu">${user?esc(user.email):'—'}</span></div>
- <p class="note">ข้อมูลของร้านเก็บในเครื่องนี้ จึงยังไม่ซิงก์อัตโนมัติระหว่างอุปกรณ์ ถ้าจะย้ายไปเครื่องอื่น ให้ดาวน์โหลดสำรองข้อมูลแล้วนำเข้าที่เครื่องนั้น (เชื่อมออนไลน์แบบเรียลไทม์ต้องมีฐานข้อมูลออนไลน์)</p>
+ ${cloudCard()}
  <p><button onclick="exportData()">⬇ ดาวน์โหลดสำรองข้อมูล</button></p><p><button onclick="$('#imp').click()">⬆ นำเข้าข้อมูลสำรอง</button><input type="file" id="imp" accept=".json" hidden onchange="importData(this)"></p>`}
 function secLook(){const cp=localStorage.getItem('shop_pal')||'white';return `
  <div class="sbt">สีพื้นหลัง</div>
@@ -2939,6 +2949,201 @@ function render(){try{apUpd()}catch(e){}try{bellUpd()}catch(e){}
  if(page==='sell')renderSell();else if(page==='prod')renderProducts();else if(page==='hist')renderHist();else if(page==='debt')renderDebt();else if(page==='stock')renderStock();else if(page==='more')renderMore();else renderDash();
  applyLang();
 }
+// ===== ซิงก์กับเซิร์ฟเวอร์ (Supabase) =====
+// หลักการ: เครื่องนี้ทำงานจากข้อมูลในเครื่องเสมอ (ขายได้แม้เน็ตหลุด) แล้วส่ง "ส่วนที่เปลี่ยน" ขึ้นเซิร์ฟเวอร์ และรับของเครื่องอื่นลงมารวม
+// SY.b = สภาพล่าสุดที่เซิร์ฟเวอร์รู้ (ใช้หาว่าอะไรเปลี่ยน) · SY.q = รายการที่กำลังส่ง มีเลขกำกับ ส่งซ้ำก็ไม่ถูกนับสองครั้ง
+// ข้อมูลร้านกับ SY ถูกเขียนลงเครื่องพร้อมกันในครั้งเดียว จึงไม่มีทางค้างครึ่งๆ กลางๆ
+const SB_URL='https://bgrxttkkimczsblpvura.supabase.co',SB_KEY='sb_publishable_cfixh4l0f5D9nzHhbjwC0A_ih_wnen9';
+const SYK=['product','sale','pay','job','exp','waste','cfg','meta'],SYL={job:'jobs',exp:'exps',waste:'waste'},SYLOCAL=new Set(['devName','devices']);
+let SS=null,SY=null;const CL={st:'off',at:0,run:false,dirty:false,fail:0,next:0,key:'',rend:false,tmr:0,gen:0,warn:''};
+try{SS=JSON.parse(localStorage.getItem('shop_sb')||'null')}catch(e){}
+function ssSet(j){SS=j?{a:j.access_token,r:j.refresh_token,e:Date.now()+(+j.expires_in||3600)*1000,u:(j.user&&j.user.id)||(SS&&SS.u)||''}:null;try{SS?localStorage.setItem('shop_sb',JSON.stringify(SS)):localStorage.removeItem('shop_sb')}catch(e){}}
+class SbErr extends Error{constructor(kind,m){super(m||kind);this.kind=kind}}
+async function sbRaw(path,o={}){
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);let r,x;
+ try{r=await fetch(SB_URL+path,{method:o.body?'POST':'GET',signal:c.signal,cache:'no-store',headers:{apikey:SB_KEY,...(o.tok?{Authorization:'Bearer '+o.tok}:{}),...(o.body?{'Content-Type':'application/json'}:{})},body:o.body?JSON.stringify(o.body):undefined});x=await r.text()}
+ catch(e){throw new SbErr('net')}finally{clearTimeout(t)}
+ let j=null;try{j=x?JSON.parse(x):null}catch(e){throw new SbErr('net','bad reply')}
+ if(r.ok)return j;
+ const m=(j&&(j.message||j.msg||j.error_description||j.error))||('HTTP '+r.status);
+ throw new SbErr(r.status===401?'401':r.status>=500||r.status===429||r.status===408?'net':/shop_suspended/.test(m)?'susp':'bad',m)}
+const lockDo=(n,f)=>navigator.locks?navigator.locks.request(n,f):f();
+function sbTok(force){
+ if(SS&&!force&&SS.e-Date.now()>60000)return Promise.resolve(SS.a);
+ const old=SS&&SS.a;
+ return lockDo('bl_tok',async()=>{
+  try{const n=JSON.parse(localStorage.getItem('shop_sb')||'null');if(n)SS=n}catch(e){}
+  if(!SS)throw new SbErr('auth');
+  if(SS.a!==old&&SS.e-Date.now()>60000)return SS.a;       // another tab has just renewed it
+  try{ssSet(await sbRaw('/auth/v1/token?grant_type=refresh_token',{body:{refresh_token:SS.r}}))}catch(e){if(e.kind==='net')throw e;throw new SbErr('auth')}
+  return SS.a})}
+async function sb(path,body){
+ try{return await sbRaw(path,{body,tok:await sbTok()})}catch(e){if(e.kind!=='401')throw e}
+ try{return await sbRaw(path,{body,tok:await sbTok(true)})}catch(e){throw e.kind==='401'?new SbErr('auth'):e}}
+const rpc=(f,b)=>sb('/rest/v1/rpc/'+f,b);
+
+// ---------- ลายนิ้วมือของค่าแต่ละช่อง (ข้อความยาว เช่น รูป เก็บแค่ลายนิ้วมือ)
+const FPC=new Map();
+function hash53(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
+ a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
+function cano(v){if(Array.isArray(v))return v.map(cano);if(v&&typeof v==='object'){const o={};Object.keys(v).sort().forEach(k=>{if(v[k]!==undefined&&v[k]!==null)o[k]=cano(v[k])});return o}return v}
+function fp(v){if(v===undefined||v===null)return undefined;
+ if(typeof v==='string'&&v.length>200){let h=FPC.get(v);if(!h){h='#'+v.length+'.'+hash53(v);if(FPC.size>8000)FPC.clear();FPC.set(v,h)}return h}
+ const s=JSON.stringify(typeof v==='object'?cano(v):v);return s.length>60?'#'+s.length+'.'+hash53(s):s}
+const num0=n=>Number.isFinite(+n)?+n:0;
+const fpOf=(x,skip)=>{const o={};for(const k in x)if(k!=='id'&&k!==skip){const f=fp(x[k]);if(f!==undefined)o[k]=f}return o};
+const body=(x,skip)=>{const o={};for(const k in x)if(k!=='id'&&k!==skip&&x[k]!==undefined&&x[k]!==null)o[k]=x[k];return o};
+const prn=s=>(s.pn||0)+'|'+(s.pt||0);
+const uuid4=()=>{if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();const r=crypto.getRandomValues(new Uint8Array(16));r[6]=r[6]&15|64;r[8]=r[8]&63|128;const h=[...r].map(x=>x.toString(16).padStart(2,'0')).join('');return h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5')};
+const syNew=()=>({v:0,sid:'',rev:0,fresh:1,q:[],b:Object.fromEntries(SYK.map(k=>[k,{}]))});
+
+function cfgRows(){const m=new Map(),c=db.cfg||{};for(const k in c)if(!SYLOCAL.has(k)&&c[k]!==undefined&&c[k]!==null)m.set(k,c[k]);const d=devId();if(c.devices&&c.devices[d])m.set('dev:'+d,c.devices[d]);return m}
+function metaRows(){const m=new Map(),s=db.shop||{};if(s.name||s.phone)m.set('shop',{name:s.name||'',phone:s.phone||''});m.set('seq',{seq:num0(db.seq),bcSeq:num0(db.bcSeq)});return m}
+// ---------- หาว่าในเครื่องนี้มีอะไรเปลี่ยนไปจากที่เซิร์ฟเวอร์รู้
+function syDiff(){
+ const ops=[],B=SY.b,add=(kind,id,o)=>ops.push({op:uuid4(),kind,id:String(id),...o});
+ const obj=(kind,x,id,skip)=>{const b=B[kind][id],n=fpOf(x,skip);
+  if(!b)return{data:body(x,skip),del:false};
+  const p={};let c=0;for(const k in n)if(n[k]!==b[k]){p[k]=x[k];c++}for(const k in b)if(k!=='$s'&&!(k in n)){p[k]=null;c++}return c?{data:p}:null};
+ const gone=(kind,have)=>{const L=[];for(const id in B[kind])if(!have.has(id))L.push(id);return L};
+ const have=new Set();
+ db.products.forEach(p=>{have.add(p.id);const b=B.product[p.id],o=obj('product',p,p.id,'stock'),d=rq6(num0(p.stock)-(b?b.$s:0));if(o||d)add('product',p.id,{...(o||{}),...(d?{d}:{})})});
+ const del=gone('product',have);del.forEach(id=>add('product',id,{del:true}));
+ db.sales.forEach(s=>{const b=B.sale[s.id];if(b===undefined)add('sale',s.id,{data:body(s)});else if(b!==prn(s))add('sale',s.id,{data:{pn:s.pn||0,pt:s.pt||0}})});
+ (db.pays||[]).forEach(x=>{if(B.pay[x.id]===undefined)add('pay',x.id,{data:body(x)})});
+ for(const kind in SYL){const h=new Set();(db[SYL[kind]]||[]).forEach(x=>{if(!x.id)x.id=uid();h.add(x.id);const o=obj(kind,x,x.id);if(o)add(kind,x.id,o)});gone(kind,h).forEach(id=>add(kind,id,{del:true}))}
+ const cr=cfgRows();cr.forEach((v,k)=>{const o=obj('cfg',{v},k);if(o)add('cfg',k,o)});gone('cfg',cr).forEach(id=>{if(!id.startsWith('dev:'))add('cfg',id,{del:true})});
+ metaRows().forEach((v,k)=>{const o=obj('meta',v,k);if(o)add('meta',k,o)});
+ return{ops,del}}
+const rq6=n=>Math.round(n*1e6)/1e6;
+// เซิร์ฟเวอร์รับรายการนี้แล้ว → ปรับ "สภาพที่เซิร์ฟเวอร์รู้"
+function syAck(o){const b=SY.b[o.kind],d=o.data||{};
+ if(o.del===true){delete b[o.id];return}
+ if(o.kind==='sale'){const x=(b[o.id]||'0|0').split('|');b[o.id]=('pn'in d?d.pn||0:x[0])+'|'+('pt'in d?d.pt||0:x[1]);return}
+ if(o.kind==='pay'){b[o.id]=1;return}
+ const r=b[o.id]||(b[o.id]=o.kind==='product'?{$s:0}:{});
+ for(const k in d){const f=fp(d[k]);if(f===undefined)delete r[k];else r[k]=f}
+ if(o.kind==='product')r.$s=rq6(r.$s+(o.d||0))}
+// รวมค่าจากเซิร์ฟเวอร์ลงวัตถุในเครื่อง: ช่องที่เครื่องนี้แก้ค้างไว้จะไม่ถูกทับ
+function merge3(L,S,b){let c=false;for(const k in S){const sf=fp(S[k]),lf=fp(L[k]);if(sf===lf||(b&&lf!==b[k]))continue;if(sf===undefined)delete L[k];else L[k]=S[k];c=true}return c}
+function syRow(r,ix){   // ix = index of local rows; returns true when something on this device changed
+ const{kind,id,data:d}=r,b=SY.b[kind];if(!b)return false;const was=b[id];
+ if(kind==='sale'||kind==='pay'){const key=kind==='sale'?'sales':'pays',m=ix[key];let L=m.get(id),c=false;
+  if(!L){L={id,...body(d)};db[key].push(L);m.set(id,L);ix.ins[key]=c=true}
+  else if(kind==='sale'&&prn(L)!==prn(d)&&(was===undefined||prn(L)===was)){L.pn=d.pn||0;L.pt=d.pt||0;c=true}
+  b[id]=kind==='sale'?prn(d):1;return c}
+ if(kind==='cfg'){
+  if(id.startsWith('dev:')){const k=id.slice(4);if(k===devId()){if(!r.deleted)b[id]=fpOf(d);return false}const D=db.cfg.devices=db.cfg.devices||{};if(!r.deleted&&d.v&&fp(D[k])!==fp(d.v)){D[k]=d.v;return true}return false}
+  if(SYLOCAL.has(id))return false;
+  const t={v:db.cfg[id]},c=merge3(t,{v:r.deleted?null:d.v},was||(ix.fresh?null:{}));if(c){if(t.v===undefined)delete db.cfg[id];else db.cfg[id]=t.v;ix.cfg.add(id)}
+  if(r.deleted)delete b[id];else b[id]=fpOf(d);return c}
+ if(kind==='meta'){let c=false;
+  if(id==='seq')['seq','bcSeq'].forEach(k=>{if(num0(d[k])>num0(db[k])){db[k]=d[k];c=true}});
+  else if(id==='shop')c=merge3(db.shop=db.shop||{},body(d),was);
+  b[id]=fpOf(d);return c}
+ const key=kind==='product'?'products':SYL[kind],m=ix[key];let L=m.get(id);
+ if(r.deleted){delete b[id];if(!L)return false;m.delete(id);db[key]=db[key].filter(x=>x!==L);return true}
+ const nb=fpOf(d);if(kind==='product')nb.$s=num0(r.stock);
+ let c=false;
+ if(!L){if(!was){L={id,...body(d)};if(kind==='product')L.stock=num0(r.stock);(db[key]=db[key]||[]).push(L);m.set(id,L);ix.ins[key]=c=true}}
+ else{c=merge3(L,d,was);if(kind==='product'){const n=was?rq6(num0(L.stock)+num0(r.stock)-was.$s):num0(r.stock);if(n!==L.stock){L.stock=n;c=true}}}
+ b[id]=nb;return c}
+function syIndex(fresh){const mk=k=>new Map((db[k]||[]).map(x=>[x.id,x]));db.cfg=db.cfg||{};db.pays=db.pays||[];return{products:mk('products'),sales:mk('sales'),pays:mk('pays'),jobs:mk('jobs'),exps:mk('exps'),waste:mk('waste'),ins:{},cfg:new Set(),fresh}}
+function syAfter(ix){
+ if(ix.ins.products){const n=p=>parseInt(String(p.code||'').replace(/\D/g,'').slice(-12))||0,o=new Map(db.products.map((p,i)=>[p,i]));db.products.sort((a,b)=>n(a)-n(b)||o.get(a)-o.get(b))}
+ if(ix.ins.sales)db.sales.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+ if(ix.ins.pays)db.pays.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+ ['jobs','exps','waste'].forEach(k=>{if(ix.ins[k])db[k].sort((a,b)=>String(a.in||a.date||'')<String(b.in||b.date||'')?-1:1)});
+ db.billSeq=db.sales.reduce((m,s)=>s.no>m?s.no:m,db.billSeq||0);migrate();slotFix()}
+// เลขประจำเครื่อง: ทำให้เลขบิลรวม (บาร์โค้ดท้ายบิล) ของแต่ละเครื่องไม่ชนกัน
+function slotFix(){const D=db.cfg.devices=db.cfg.devices||{},me=devId(),o=D[me]=D[me]||{first:Date.now(),last:Date.now(),kind:devGuess(),name:''},ot=Object.entries(D).filter(([k,x])=>k!==me&&x&&x.slot!==undefined);
+ const lose=ot.some(([k,x])=>x.slot===o.slot&&((x.first||0)<(o.first||0)||((x.first||0)===(o.first||0)&&k<me)));
+ if(o.slot===undefined||lose){const u=new Set(ot.map(([,x])=>x.slot));let n=0;while(u.has(n)&&n<98)n++;o.slot=n;CL.dirty=true}}
+const slotN=()=>{try{return(user&&db.cfg.devices[devId()].slot)||0}catch(e){return 0}};
+function nxNo(){const b=slotN()*1e6;let m=b;if(!b&&db.billSeq<1e6)m=db.billSeq;db.sales.forEach(s=>{if(s.no>m&&s.no<b+1e6)m=s.no});db.billSeq=Math.max(db.billSeq||0,m+1);return m+1}
+// ---------- เขียนข้อมูลร้าน + SY ลงเครื่องพร้อมกัน
+async function syPut(changed){
+ SY.v++;db._sy=SY.v;if(changed)db._t=Math.max(Date.now(),(db._t||0)+1);
+ const j=JSON.stringify(db),k=K,t=db._t,ns=db.sales.length,np=db.pays.length;
+ await mdb().then(d=>new Promise((res,rej)=>{const x=d.transaction('d','readwrite'),s=x.objectStore('d');s.put(j,k);s.put(JSON.stringify(SY),k+'.sync');x.oncomplete=()=>res();x.onerror=x.onabort=()=>rej(x.error)}));
+ IDBC[k]=j;SV.n=Math.max(SV.n,ns);SV.pn=Math.max(SV.pn,np);if(t>SV.seen)SV.seen=t;
+ try{if(db.cfg&&db.cfg.oc)localStorage.setItem('shop_ocb_'+k,JSON.stringify(db.cfg.oc))}catch(e){}
+ if(BC)try{BC.postMessage(changed?{t}:{sy:SY.v})}catch(e){}}
+async function syPush(){
+ while(SY.q.length){
+  const ch=[];let z=0;for(const o of SY.q){const n=JSON.stringify(o).length;if(ch.length&&(z+n>700000||ch.length>=100))break;ch.push(o);z+=n}
+  const r=await rpc('push_changes',{p_shop:SY.sid,p_changes:ch}),bad=new Map((r.rejected||[]).map(x=>[x.op,x.why])),again=[];
+  ch.forEach(o=>{if(bad.get(o.op)==='too_big'&&o.data&&(o.data.slip||o.data.img)){const d={...o.data};delete d.slip;delete d.img;again.push({...o,op:uuid4(),data:d});return}   // รูปใหญ่เกิน: ส่งข้อมูลโดยไม่มีรูป
+   if(bad.has(o.op)){CL.warn=o.kind+' '+bad.get(o.op);console.warn('sync rejected',o.kind,o.id,bad.get(o.op))}syAck(o)});
+  SY.q=again.concat(SY.q.slice(ch.length));await syPut(false)}}
+const syGet=(after,n)=>sb('/rest/v1/records?select=kind,id,data,stock,deleted,rev&shop_id=eq.'+SY.sid+'&rev=gt.'+after+'&order=rev.asc&limit='+n);
+async function syPull(){const N=200;let any=false;
+ for(;;){const L=await syGet(SY.rev,N);if(!L.length)break;
+  const ix=syIndex(false);let c=false;L.forEach(r=>{if(syRow(r,ix))c=true;SY.rev=Math.max(SY.rev,r.rev)});
+  if(c){syAfter(ix);any=true;syCfg(ix.cfg)}await syPut(c);if(L.length<N)break}
+ return any}
+function syCfg(s){if(!s.size)return;if(s.has('logo'))refreshLogo();if(s.has('pin')||s.has('staff'))applyRole();syncNav()}
+const demoLoad=async()=>{const ok=x=>x&&Array.isArray(x.products)&&Array.isArray(x.sales)&&(x.products.length||x.sales.length)?x:null;let a=null;try{a=ok(JSON.parse(await idbGet('shop_v2_demo')||'null'))}catch(e){}if(!a)try{a=ok(JSON.parse(localStorage.getItem('shop_v2_demo')||'null'))}catch(e){}return a};
+const blank=()=>!db.products.length&&!db.sales.length;
+// เครื่องนี้ใช้บัญชีนี้ครั้งแรก (หรือข้อมูลกำกับไม่ตรงกัน): ดึงทั้งหมดลงมารวมก่อน
+async function syFresh(){
+ const gen=CL.gen;
+ if(!SY.sid){let L=await sb('/rest/v1/shops?select=id&order=created_at.asc&limit=1');
+  if(!L.length){
+   if(blank()&&!localStorage.getItem('shop_mig_'+K)){const d=await demoLoad();if(d){
+     const y=await ask('พบข้อมูลร้านเดิมในเครื่องนี้ (สินค้า '+d.products.length+' รายการ บิล '+d.sales.length+' ใบ)\nต้องการย้ายเข้าบัญชีนี้ไหม? ข้อมูลเดิมในเครื่องจะยังอยู่ ไม่ถูกลบ');
+     if(gen!==CL.gen)return false;try{localStorage.setItem('shop_mig_'+K,y?'yes':'no')}catch(e){}
+     if(y){delete d._sy;SV.stale=true;await idbPut(K,JSON.stringify(d));location.reload();return false}}}
+   await rpc('create_shop',{p_name:String((db.shop&&db.shop.name)||(user&&user.name)||'Shop').trim().slice(0,80)||'Shop'});
+   L=await sb('/rest/v1/shops?select=id&order=created_at.asc&limit=1')}
+  if(!L.length)throw new SbErr('bad','no shop');SY.sid=L[0].id}
+ const R=[];let rev=0;for(;;){const L=await syGet(rev,200);R.push(...L);if(L.length)rev=L[L.length-1].rev;if(L.length<200)break}
+ if(gen!==CL.gen)return false;
+ const keep=SY.v;SY={...syNew(),v:keep,sid:SY.sid};const ix=syIndex(true);let c=false;
+ if(R.length){const sv=new Set(R.filter(r=>r.kind==='product'&&!r.deleted).map(r=>r.id)),sid=new Set(R.filter(r=>r.kind==='sale').map(r=>r.id)),mine=db.sales.filter(s=>!sid.has(s.id)),was=blank();
+  R.forEach(r=>{if(syRow(r,ix))c=true});
+  mine.forEach(s=>(s.items||[]).forEach(i=>{if(sv.has(i.pid)){const p=find(i.pid);if(p){p.stock=rq6(num0(p.stock)-num0(i.qty));c=true}}}));   // บิลที่ขายไว้แต่ยังไม่เคยส่ง: ตัดสต็อกด้วย
+  if(was&&!localStorage.getItem('shop_mig_'+K)){const d=await demoLoad();try{localStorage.setItem('shop_mig_'+K,'skip')}catch(e){}if(d)setTimeout(()=>alert('โหลดข้อมูลร้านจากบัญชีนี้แล้ว ส่วนข้อมูลเดิมที่เคยใช้ในเครื่องนี้แบบไม่ล็อกอินยังอยู่ครบ ไม่ได้นำมารวม'),600)}}
+ SY.rev=rev;SY.fresh=0;syAfter(ix);syCfg(ix.cfg);await syPut(true);CL.dirty=true;return c||R.length>0}
+// ---------- รอบการซิงก์
+async function cloudTick(force){
+ if(!user||!SY||CL.run||CL.key!==K||SV.stale||SV.block||IDBBAD[K])return;
+ if(!SS){cloudSt('auth');return}
+ if(navigator.onLine===false){cloudSt('net');return}
+ if(!force&&Date.now()<CL.next)return;
+ CL.run=true;const gen=CL.gen;let ch=false;if(CL.dirty||SY.q.length||SY.fresh)cloudSt('sync');
+ try{
+  if(SY.fresh){ch=await syFresh();if(SY.fresh||gen!==CL.gen)return}
+  if(SY.q.length)await syPush();
+  for(let i=0;i<3&&CL.dirty;i++){CL.dirty=false;
+   const{ops,del}=syDiff();
+   if(del.length>10&&del.length>Object.keys(SY.b.product).length/2&&!await ask('จะลบสินค้า '+del.length+' รายการออกจากทุกเครื่องในบัญชีนี้ ยืนยันไหม?')){SY.fresh=1;CL.run=false;CL.dirty=true;return setTimeout(()=>cloudTick(true),50)}
+   if(ops.length){SY.q=ops;await syPut(false);await syPush()}}
+  if(await syPull())ch=true;
+  CL.fail=0;CL.next=0;CL.at=Date.now();cloudSt('ok')}
+ catch(e){const k=e&&e.kind;if(!k)console.error(e);CL.dirty=true;CL.fail++;CL.next=Date.now()+Math.min(60000,2000*2**Math.min(5,CL.fail));cloudSt(k==='net'?'net':k==='auth'?'auth':k==='susp'?'susp':'err');if(k==='auth'){ssSet(null)}if(!k||k==='bad')CL.warn=String(e&&e.message||e).slice(0,120)}
+ finally{CL.run=false;if(ch)CL.rend=true;cloudRender();if(CL.dirty&&!CL.fail)cloudSoon()}}
+function cloudSoon(){CL.dirty=true;clearTimeout(CL.tmr);CL.tmr=setTimeout(()=>cloudTick(),350)}
+// วาดหน้าจอใหม่เมื่อมีข้อมูลจากเครื่องอื่น แต่ไม่รบกวนตอนกำลังพิมพ์หรือเปิดหน้าต่างอยู่
+function cloudRender(){if(!CL.rend||!db||$('#app').hidden||!$('#sets').hidden||document.querySelector('dialog[open]')||!$('#scan').hidden||pvD)return;
+ const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.id!=='q'&&a.id!=='q2'&&a.type!=='range')return;
+ if(page==='more'&&$$('#p-more input').some(i=>/^(text|number|tel|)$/.test(i.type)&&i.value&&i.offsetParent))return;
+ CL.rend=false;const y=scrollY;render();if(scrollY!==y)scrollTo(0,y)}
+const CLT={off:'ยังไม่เชื่อมเซิร์ฟเวอร์',sync:'กำลังซิงก์...',ok:'ซิงก์แล้ว ✓',net:'รอเน็ต จะส่งให้เองเมื่อเน็ตกลับมา',auth:'ต้องล็อกอินใหม่เพื่อซิงก์',susp:'ร้านนี้ถูกระงับการซิงก์ กรุณาติดต่อผู้ดูแล',err:'ซิงก์ไม่สำเร็จ จะลองใหม่เอง'};
+function cloudSt(s){if(CL.st!==s){CL.st=s;if(s==='auth'||s==='susp')info(CLT[s],1);if($('#dot'))net()}const e=$('#clst');if(e)e.textContent=tr(CLT[s]);const t=$('#clat');if(t)t.textContent=CL.at?fdt(CL.at):'-'}
+function cloudCard(){if(!user)return`<div class="scard"><h4>☁️ ซิงก์ทุกเครื่อง</h4><p class="note">ตอนนี้ใช้แบบไม่ล็อกอิน ข้อมูลอยู่ในเครื่องนี้เท่านั้น ล็อกอินด้วย Gmail เพื่อให้มือถือและคอมเห็นข้อมูลเดียวกัน</p><p><button class="btn" onclick="location.reload()">ล็อกอินด้วย Gmail</button></p></div>`;
+ return`<div class="scard"><h4>☁️ ซิงก์ทุกเครื่อง</h4><div class="rw"><span>สถานะ</span><b id="clst">${CLT[CL.st]}</b></div><div class="rw"><span>ซิงก์ล่าสุด</span><span class="mu" id="clat">${CL.at?fdt(CL.at):'-'}</span></div>${CL.warn?`<p class="note" data-nt>⚠ ${esc(CL.warn)}</p>`:''}
+ <p>${SS?'<button class="btn" onclick="cloudTick(true)">🔄 ซิงก์ตอนนี้</button>':'<button class="btn" onclick="reLogin()">ล็อกอินใหม่</button>'}</p><p class="note">ล็อกอิน Gmail เดียวกันบนมือถือและคอม จะเห็นสินค้า บิล และการตั้งค่าชุดเดียวกัน ถ้าเน็ตหลุดยังขายได้ตามปกติ</p></div>`}
+function reLogin(){localStorage.removeItem('shop_user');location.reload()}   // ข้อมูลในเครื่องของบัญชีนี้ยังอยู่ ล็อกอินแล้วส่งต่อได้
+async function cloudStart(){   // เรียกทุกครั้งที่เปิดข้อมูลของบัญชี
+ const gen=++CL.gen,k=K;CL.key='';SY=null;if(!user||IDBBAD[k])return;
+ const go=async()=>{let s=null;try{s=JSON.parse(await idbGet(k+'.sync')||'null')}catch(e){}
+  if(gen!==CL.gen)return;SY=s&&s.b&&s.sid&&db._sy===s.v?s:{...syNew(),v:(s&&s.v)||0,sid:(s&&s.sid)||''};SYK.forEach(x=>{SY.b[x]=SY.b[x]||{}});CL.key=k;CL.dirty=true;CL.next=0;CL.fail=0;cloudTick()};
+ if(navigator.locks)navigator.locks.request('bl_sync_'+k,()=>new Promise(async r=>{await go();const t=setInterval(()=>{if(gen!==CL.gen){clearInterval(t);r()}},1000)})).catch(()=>{});else go()}
+const cloudKeep=()=>{if(SY)db._sy=SY.v};   // หลังนำเข้าไฟล์สำรอง: ให้ส่งส่วนต่างขึ้นเซิร์ฟเวอร์ตามปกติ
+let clN=0;setInterval(()=>{clN++;if(!user)return;if(CL.rend)cloudRender();if(document.hidden?clN%12===0:true)cloudTick()},5000);
+addEventListener('online',()=>{CL.next=0;cloudTick()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)cloudTick()});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 applyTheme();
 start();
 // ---- feature 3: expiry dates (lots, first-expired-first-out). Data: p.lots=[{q,exp:'YYYY-MM-DD'}] (dated part of stock);
